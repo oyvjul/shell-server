@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  shell-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: shell-server:latest
+    container_name: shell-server
+    stdin_open: true
+    tty: false
+    restart: unless-stopped
+    # Uncomment below to add environment variables
+    # environment:
+    #   - NODE_ENV=production
+
+    # Uncomment below to mount volumes
+    # volumes:
+    #   - ./data:/app/data:ro
+
+    # Health check
+    healthcheck:
+      test: ["CMD", "pgrep", "node"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
